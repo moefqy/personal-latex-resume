@@ -1,0 +1,113 @@
+% !TEX TS-program = xelatex
+
+\ProvidesPackage{style}
+
+% Required packages
+% define margin
+\usepackage[left=1.25cm, right=1.25cm, top=1.25cm, bottom=1.25cm]{geometry}
+\usepackage{fontawesome5}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[pdfborder={0 0 .1}]{hyperref}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{cite}
+
+\usepackage{etoolbox}
+\patchcmd{\thebibliography}{\chapter*{\refname}}{}{}{}
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+
+% Color definitions
+\usepackage[usenames,dvipsnames]{xcolor}
+\definecolor{primary}{HTML}{6A6A6A}
+\definecolor{headings}{HTML}{333333}
+\definecolor{subheadings}{HTML}{6A6A6A}
+\definecolor{date}{HTML}{666666}
+
+% define default font
+\usepackage{fontspec}
+\setmainfont[
+    Color=primary, 
+    Path=assets/font/, 
+    BoldFont=raleway-semibold,
+    AutoFakeSlant=0.2  % For italic text
+]{raleway-light}
+\setsansfont[Scale=MatchLowercase, Mapping=tex-text, Path=assets/font/]{raleway-thin}
+
+% last updated command
+\usepackage[absolute]{textpos}
+\usepackage[UKenglish]{isodate}
+\setlength{\TPHorizModule}{1mm}
+\setlength{\TPVertModule}{1mm}
+\newcommand{\lastupdated}{\begin{textblock}{60}(160,270)
+\color{date}\fontsize{8pt}{10pt}\selectfont
+Last Updated on \today
+\end{textblock}}
+
+% Remove page numbers
+\pagestyle{empty}
+
+% header command
+\newcommand{\header}[2]{
+    \begin{center}
+        {\fontspec[Path = assets/font/]{raleway-bold}\fontsize{34pt}{38pt}\selectfont\color{headings} #1} \\[4pt]
+        {\fontspec[Path = assets/font/]{raleway}\fontsize{10pt}{12pt}\selectfont\color{subheadings} #2}
+    \end{center}
+    \vspace{2pt}
+}
+
+% section formatting
+\titleformat{\section}
+    {\fontspec[Path = assets/font/]{raleway}\fontsize{16pt}{20pt}\selectfont\color{primary}\uppercase}
+    {}
+    {0em}
+    {}
+    [\titlerule]
+
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+% runsubsection command
+\newcommand{\runsubsetion}[5]{
+    \noindent \textcolor{headings}{\fontspec[Path = assets/font/]{raleway-semibold}\fontsize{12pt}{12pt}\selectfont #1} \hfill \textcolor{headings}{#4}
+    % Only add second line if at least one of #2 or #3 is not empty
+    \ifx\relax#2\relax\else
+        \newline\textcolor{headings}{\textbf{#2}}
+        \ifx\relax#3\relax\else\hfill\textcolor{headings}{#3}\fi
+    \fi
+    \ifx\relax#5\relax\else
+        \begin{itemize}[leftmargin=15pt,nosep]
+            #5
+        \end{itemize}
+    \fi
+    \vspace{8pt}
+}
+
+% skills section environment
+\newenvironment{runcategory}{
+    \begin{tabular}{@{}p{1.7cm}p{17cm}@{}}
+}{
+    \end{tabular}
+}
+
+% itemcatgory  command
+\newcommand{\itemcategory}[2]{
+    \ifdefstring{\@currenvir}{tabular}{
+        % Inside tabular - use & alignment
+        \textbf{#1} & #2 \\[2pt]
+    }{
+        % Outside tabular - regular formatting
+        \noindent\textbf{#1} #2 \\[2pt]
+    }
+}
+
+% global list formatting with zero spacing
+\setlist[itemize]{
+    noitemsep,
+    topsep=1pt,
+    parsep=0pt,
+    partopsep=0pt,
+    leftmargin=15pt
+}
+
+% custom bullet
+\newcommand{\boldbullet}{\textbullet}

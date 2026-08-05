@@ -1,0 +1,8 @@
+# latexmkrc - Custom LaTeX Build Settings
+# Put this file in the same folder as your main.tex
+
+# Line 1: Override default PDF engine (ex: xelatex)
+$pdflatex = 'xelatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';
+
+# Line 2: Force PDF output mode (not DVI/PostScript)
+$pdf_mode = 1;
