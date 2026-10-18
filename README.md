@@ -40,6 +40,17 @@ This repository currently includes these templates, and more may be added over t
 	- `bulma-academic-resume/style/style.sty`
 	- `bulma-academic-resume/publications.bib`
 
+### 3. Xeno Academic CV
+- Specs: clean academic CV (US Letter) styled with IEEE paper typography—strict uniform font scale, crisp serif hierarchy, and `ieeetr` numbered publications.
+- Layout: single-column scholarly layout with left-aligned Small Caps section headers, hairline rules, and clean page-numbered footer.
+- Font: TeX Gyre Termes family loaded from `assets/font/`.
+- Bibliography support: yes, via `publications.bib` (`ieeetr` style) and bibliography section in `main.tex`.
+- Last updated: supported through the `\lastupdated` command.
+- Main files:
+	- `xeno-academic-cv/main.tex`
+	- `xeno-academic-cv/style/style.sty`
+	- `xeno-academic-cv/publications.bib`
+
 ## Repository Structure
 
 ```text
@@ -52,6 +63,13 @@ This repository currently includes these templates, and more may be added over t
 |   `-- style/
 |       `-- style.sty
 |-- bulma-academic-resume/
+|   |-- main.tex
+|   |-- publications.bib
+|   |-- latexmkrc
+|   |-- assets/
+|   `-- style/
+|       `-- style.sty
+|-- xeno-academic-cv/
 |   |-- main.tex
 |   |-- publications.bib
 |   |-- latexmkrc

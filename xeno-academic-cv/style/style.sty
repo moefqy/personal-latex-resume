@@ -1,0 +1,221 @@
+% !TEX TS-program = xelatex
+
+\ProvidesPackage{style/style}
+
+% Required packages
+% define margin
+\usepackage[left=1.65cm, right=1.65cm, top=1.45cm, bottom=1.55cm, footskip=0.65cm]{geometry}
+\usepackage{fix-cm}
+\usepackage{fontawesome5}
+\usepackage[explicit,nobottomtitles*]{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{cite}
+\usepackage{etoolbox}
+\usepackage{ragged2e}
+\usepackage[protrusion=true, expansion=false]{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+% Color definitions
+\definecolor{ink}{HTML}{111111}
+\definecolor{body}{HTML}{1F1F1F}
+\definecolor{muted}{HTML}{4D4D4D}
+\definecolor{rulecolor}{HTML}{222222}
+
+% define default font
+\usepackage{fontspec}
+\setmainfont[
+    Path = assets/font/,
+    Extension = .otf,
+    UprightFont = *-regular,
+    BoldFont = *-bold,
+    ItalicFont = *-italic,
+    BoldItalicFont = *-bolditalic,
+    Ligatures = TeX
+]{texgyretermes}
+
+% Base document typography
+\patchcmd{\normalsize}{\@xiipt}{12.3}{}{}
+\color{body}
+\AtBeginDocument{\normalsize}
+\setlength{\parindent}{0pt}
+\setlength{\JustifyingParindent}{0pt}
+
+% last updated and page footer
+\usepackage[UKenglish]{isodate}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[R]{\mbox{\fontsize{8.5pt}{10pt}\selectfont\color{muted}Page \thepage\ / \pageref*{LastPage}}}
+
+\fancypagestyle{lastpagefooter}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+    \fancyfoot[L]{\mbox{\fontsize{8.5pt}{10pt}\selectfont\color{muted}Last Updated on \today}}
+    \fancyfoot[R]{\mbox{\fontsize{8.5pt}{10pt}\selectfont\color{muted}Page \thepage\ / \pageref*{LastPage}}}
+}
+\newcommand{\lastupdated}{\thispagestyle{lastpagefooter}}
+
+% contact separator helper
+\newcommand{\contactsep}{\enspace\textperiodcentered\enspace}
+
+% blank and par-only argument check
+\long\def\@strip@par#1\par#2\@nil{%
+    \ifblank{#1}{%
+        \ifblank{#2}{\@firstoftwo}{\@strip@par#2\@nil}%
+    }{\@secondoftwo}%
+}
+\newcommand{\@ifblankorpar}[1]{\@strip@par#1\par\@nil}
+
+% header command
+\newcommand{\header}[4][]{%
+    \begin{center}
+        {\fontsize{20pt}{23pt}\selectfont\bfseries\color{ink}#2}%
+        \@ifblankorpar{#3}{}{\par\vspace{2.5pt}{\fontsize{10pt}{12.3pt}\selectfont\itshape\color{body}#3}}%
+        \@ifblankorpar{#4}{}{\par\vspace{3.5pt}{\fontsize{9pt}{11.5pt}\selectfont\color{muted}#4}}%
+    \end{center}
+    \vspace{-4pt}
+}
+
+% section formatting
+\renewcommand{\bottomtitlespace}{2.3cm}
+
+\titleformat{\section}
+    {\raggedright\fontsize{10.8pt}{13pt}\selectfont\bfseries\scshape\color{ink}}
+    {}
+    {0pt}
+    {#1}
+    [\vspace{-3.5pt}\noindent\textcolor{rulecolor}{\rule{\textwidth}{0.5pt}}]
+
+\titlespacing*{\section}{0pt}{9.5pt}{4.5pt}
+
+\titleformat{\subsection}
+    {\raggedright\fontsize{10pt}{12.3pt}\selectfont\bfseries\itshape\color{ink}}
+    {}
+    {0pt}
+    {#1}
+
+\titlespacing*{\subsection}{0pt}{5.5pt}{2.5pt}
+
+% global list formatting
+\setlist[itemize]{
+    noitemsep,
+    topsep=1.5pt,
+    parsep=0pt,
+    partopsep=0pt,
+    leftmargin=14pt
+}
+\setlist[itemize,1]{
+    label={\raisebox{0.15ex}{\fontsize{6.5pt}{6.5pt}\selectfont\color{ink}\textbullet}}
+}
+\setlist[itemize,2]{
+    label={\textcolor{muted}{\textendash}},
+    leftmargin=12pt
+}
+
+% custom bullet
+\newcommand{\boldbullet}{\textbullet}
+
+% runsubsection command
+\newsavebox{\@runsubbox}
+
+\newcommand{\runsubsection}[5]{%
+    \sbox{\@runsubbox}{%
+        \begingroup
+        \renewcommand{\arraystretch}{1.05}%
+        \begin{tabularx}{\textwidth}[t]{@{} >{\raggedright\arraybackslash}X @{\hspace{0.8em}} r @{}}
+            \leavevmode\textcolor{ink}{\fontsize{10pt}{12.3pt}\selectfont\bfseries #1} &
+            \textcolor{muted}{\fontsize{10pt}{12.3pt}\selectfont #4}%
+            \@ifblankorpar{#2}{%
+                \@ifblankorpar{#3}{}{%
+                    \\
+                    \mbox{} & \textcolor{muted}{\fontsize{10pt}{12.3pt}\selectfont\itshape #3}%
+                }%
+            }{%
+                \\
+                \leavevmode\textcolor{body}{\fontsize{10pt}{12.3pt}\selectfont\itshape #2} &
+                \@ifblankorpar{#3}{}{\textcolor{muted}{\fontsize{10pt}{12.3pt}\selectfont\itshape #3}}%
+            }%
+        \end{tabularx}%
+        \endgroup
+    }%
+    \if@nobreak\else
+        \@ifblankorpar{#5}{%
+            \needspace{\dimexpr\ht\@runsubbox+\dp\@runsubbox+0.4\baselineskip\relax}%
+        }{%
+            \needspace{\dimexpr\ht\@runsubbox+\dp\@runsubbox+1.6\baselineskip\relax}%
+        }%
+    \fi
+    \noindent\usebox{\@runsubbox}%
+    \@ifblankorpar{#5}{}{%
+        \par\nobreak
+        \begin{itemize}[beginpenalty=10000]
+            #5
+        \end{itemize}%
+    }%
+    \par\vspace{5pt}
+}
+
+% category section environment
+\newif\if@inruncategory
+\newif\if@catfirst
+\newlength{\catwidth}
+\newlength{\catgap}
+\setlength{\catwidth}{3.2cm}
+\setlength{\catgap}{0.4cm}
+
+\newenvironment{runcategory}[1][3.2cm]{%
+    \@inruncategorytrue
+    \@catfirsttrue
+    \setlength{\catwidth}{#1}%
+}{%
+    \@inruncategoryfalse
+    \par\vspace{3pt}%
+}
+
+% itemcategory command
+\newcommand{\itemcategory}[2]{%
+    \if@inruncategory
+        \if@catfirst
+            \@catfirstfalse
+        \else
+            \nointerlineskip\vspace{2.5pt}%
+        \fi
+        \begingroup
+        \renewcommand{\arraystretch}{1.05}%
+        \noindent\begin{tabular}[t]{@{} >{\raggedright\arraybackslash}p{\catwidth} @{\hspace{\catgap}} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-\catwidth-\catgap\relax} @{}}
+            \leavevmode\textcolor{ink}{\fontsize{10pt}{12.3pt}\selectfont\bfseries #1} &
+            \leavevmode\textcolor{body}{\fontsize{10pt}{12.3pt}\selectfont #2}%
+        \end{tabular}%
+        \endgroup
+        \par
+    \else
+        \noindent\textcolor{ink}{\fontsize{10pt}{12.3pt}\selectfont\bfseries #1}\hspace{0.4em}\textcolor{body}{\fontsize{10pt}{12.3pt}\selectfont #2}\par\vspace{2.5pt}%
+    \fi
+}
+
+% bibliography environment
+\patchcmd{\thebibliography}{\chapter*{\refname}}{}{}{}
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+\patchcmd{\thebibliography}{\leftmargin\labelwidth}{\leftmargin\labelwidth\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}{}{}
+\renewcommand\refname{}
+
+\AtBeginEnvironment{thebibliography}{\fontsize{9.5pt}{11.8pt}\selectfont\justifying}
+
+\newenvironment{publications}{%
+    \begingroup
+    \fontsize{9.5pt}{11.8pt}\selectfont
+}{%
+    \endgroup
+    \par\vspace{2.5pt}%
+}
