@@ -1,5 +1,9 @@
 # Personal LaTeX Resume Collection
 
+[![Engine](https://img.shields.io/badge/Engine-XeLaTeX-008080.svg)](https://tug.org/xetex/)
+[![Templates](https://img.shields.io/badge/Templates-4-0E4194.svg)](#template-details)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 ## Introduction
 
 This repository is my personal collection of LaTeX resume templates for different use cases.
@@ -51,6 +55,17 @@ This repository currently includes these templates, and more may be added over t
 	- `xeno-academic-cv/style/style.sty`
 	- `xeno-academic-cv/publications.bib`
 
+### 4. Europass CV
+- Specs: European Union standard academic/professional CV (A4) with EQF levels, CEFR language self-assessment grid, and optional portrait support.
+- Layout: two-column Europass rail structure with two-tone section rules and multi-page footer.
+- Font: IBM Plex Sans family loaded from `assets/font/`.
+- Bibliography support: yes, via `publications.bib` and bibliography section in `main.tex`.
+- Last updated: supported through the `\lastupdated` command.
+- Main files:
+	- `europass-cv/main.tex`
+	- `europass-cv/style/style.sty`
+	- `europass-cv/publications.bib`
+
 ## Repository Structure
 
 ```text
@@ -70,6 +85,13 @@ This repository currently includes these templates, and more may be added over t
 |   `-- style/
 |       `-- style.sty
 |-- xeno-academic-cv/
+|   |-- main.tex
+|   |-- publications.bib
+|   |-- latexmkrc
+|   |-- assets/
+|   `-- style/
+|       `-- style.sty
+|-- europass-cv/
 |   |-- main.tex
 |   |-- publications.bib
 |   |-- latexmkrc

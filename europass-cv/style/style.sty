@@ -1,0 +1,369 @@
+% !TEX TS-program = xelatex
+
+\ProvidesPackage{style/style}
+
+% Required packages
+% define margin
+\usepackage[a4paper, left=1.25cm, right=1.25cm, top=1.05cm, bottom=1.45cm, footskip=0.65cm]{geometry}
+\usepackage{fontawesome5}
+\usepackage[explicit]{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{cite}
+\usepackage{etoolbox}
+\usepackage{ragged2e}
+
+% Color definitions
+\usepackage[dvipsnames,table]{xcolor}
+\definecolor{primary}{HTML}{595959}
+\definecolor{headings}{HTML}{333333}
+\definecolor{subheadings}{HTML}{6A6A6A}
+\definecolor{date}{HTML}{666666}
+\definecolor{europass}{HTML}{0E4194}
+\definecolor{europasslight}{HTML}{F3F6FB}
+\definecolor{eugold}{HTML}{FFCC00}
+\definecolor{rulecolor}{HTML}{CBD5E1}
+
+% define default font
+\usepackage{fontspec}
+\setmainfont[
+    Color=primary,
+    Path=assets/font/,
+    BoldFont=ibm-plex-sans-semibold,
+    ItalicFont=ibm-plex-sans-light-italic,
+    BoldItalicFont=ibm-plex-sans-semibold-italic,
+    Ligatures=TeX
+]{ibm-plex-sans-light}
+\setsansfont[
+    Scale=MatchLowercase,
+    Ligatures=TeX,
+    Path=assets/font/
+]{ibm-plex-sans-thin}
+
+\newfontfamily\plexbold[Path=assets/font/, Ligatures=TeX]{ibm-plex-sans-bold}
+\newfontfamily\plexsemibold[Path=assets/font/, Ligatures=TeX]{ibm-plex-sans-semibold}
+\newfontfamily\plexregular[Path=assets/font/, Ligatures=TeX]{ibm-plex-sans}
+\newfontfamily\plexlight[
+    Path=assets/font/,
+    BoldFont=ibm-plex-sans-semibold,
+    ItalicFont=ibm-plex-sans-light-italic,
+    BoldItalicFont=ibm-plex-sans-semibold-italic,
+    Ligatures=TeX
+]{ibm-plex-sans-light}
+
+% Europass grid dimensions
+\newlength{\railwidth}
+\setlength{\railwidth}{3.6cm}
+\newlength{\railgap}
+\setlength{\railgap}{0.5cm}
+\newlength{\bodywidth}
+\setlength{\bodywidth}{\dimexpr\textwidth-\railwidth-\railgap\relax}
+
+% last updated and page footer
+\usepackage[UKenglish]{isodate}
+\newcommand{\@cvname}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height \footrulewidth\hfill}}
+
+\fancyfoot[L]{{\plexlight\fontsize{8pt}{10pt}\selectfont\color{date}Curriculum Vitae\ifx\@cvname\@empty\else\ \textperiodcentered\ \@cvname\fi}}
+\fancyfoot[R]{{\plexlight\fontsize{8pt}{10pt}\selectfont\color{date}Page \thepage\ / \pageref{LastPage}}}
+
+\fancypagestyle{lastpagefooter}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+    \fancyfoot[L]{{\plexlight\fontsize{8pt}{10pt}\selectfont\color{date}Curriculum Vitae\ifx\@cvname\@empty\else\ \textperiodcentered\ \@cvname\fi}}
+    \fancyfoot[C]{{\plexlight\fontsize{8pt}{10pt}\selectfont\color{date}Last Updated on \today}}
+    \fancyfoot[R]{{\plexlight\fontsize{8pt}{10pt}\selectfont\color{date}Page \thepage\ / \pageref{LastPage}}}
+}
+\newcommand{\lastupdated}{\thispagestyle{lastpagefooter}}
+
+% europass emblem command
+\newcommand{\europasslogo}{%
+    \begin{tikzpicture}[baseline=-0.35ex]
+        \fill[europass, rounded corners=1.2pt] (-0.51,-0.34) rectangle (0.51,0.34);
+        \foreach \i in {0,30,...,330} {
+            \node[star, star points=5, star point ratio=2.25, fill=eugold,
+                  inner sep=0pt, minimum size=1.35mm] at (\i:0.225cm) {};
+        }
+    \end{tikzpicture}%
+    \hspace{6pt}%
+    {\plexsemibold\fontsize{13.5pt}{14pt}\selectfont\color{europass}europass}%
+}
+
+% personal metadata item command
+\newcounter{metacount}
+\newcommand{\meta}[2]{%
+    \stepcounter{metacount}%
+    \ifnum\value{metacount}>1
+        \ifodd\value{metacount}\\[2pt]\else\hfill\fi
+    \fi
+    \makebox[0.48\linewidth][l]{%
+        \makebox[1.15em][c]{\textcolor{europass}{\fontsize{8.5pt}{10pt}\selectfont #1}}%
+        \hspace{3pt}%
+        {\plexregular\fontsize{9pt}{11pt}\selectfont\color{subheadings}#2}%
+    }%
+}
+
+% header command
+\newcommand{\header}[4][]{%
+    \gdef\@cvname{#2}%
+    \noindent
+    \europasslogo
+    \hfill
+    {\plexregular\fontsize{9pt}{11pt}\selectfont\color{subheadings}\MakeUppercase{Curriculum Vitae}}
+    \par\vspace{4pt}
+    \noindent\textcolor{europass}{\rule{\railwidth}{1.5pt}}\textcolor{rulecolor}{\rule{\dimexpr\textwidth-\railwidth\relax}{0.6pt}}
+    \par\vspace{8pt}
+    \ifx\relax#1\relax
+        \noindent
+        {\plexbold\fontsize{26pt}{30pt}\selectfont\color{headings}#2}\par\vspace{1.5pt}
+        \ifx\relax#3\relax\else
+            \noindent{\plexsemibold\fontsize{10.5pt}{12.5pt}\selectfont\color{europass}#3}\par\vspace{7pt}
+        \fi
+        \setcounter{metacount}{0}%
+        \noindent\begin{minipage}{\textwidth}
+            #4
+        \end{minipage}
+    \else
+        \noindent
+        \begin{minipage}[c]{\dimexpr\textwidth-3.1cm\relax}
+            {\plexbold\fontsize{25pt}{29pt}\selectfont\color{headings}#2}\par\vspace{1.5pt}
+            \ifx\relax#3\relax\else
+                {\plexsemibold\fontsize{10.5pt}{12.5pt}\selectfont\color{europass}#3}\par\vspace{7pt}
+            \fi
+            \setcounter{metacount}{0}%
+            #4
+        \end{minipage}%
+        \hfill
+        \begin{minipage}[c]{2.7cm}
+            \raggedleft
+            \begin{tikzpicture}
+                \clip[rounded corners=4pt] (0,0) rectangle (2.6cm,3.1cm);
+                \node[anchor=center] at (1.3cm,1.55cm) {\includegraphics[width=2.6cm]{#1}};
+                \draw[rulecolor, line width=0.6pt, rounded corners=4pt] (0,0) rectangle (2.6cm,3.1cm);
+            \end{tikzpicture}
+        \end{minipage}
+    \fi
+    \par\vspace{6pt}
+    \noindent\textcolor{rulecolor}{\rule{\textwidth}{0.5pt}}
+    \par\vspace{1pt}
+}
+
+% section formatting
+\titleformat{\section}
+    {\plexregular\fontsize{12.5pt}{14pt}\selectfont\color{europass}}
+    {}
+    {0em}
+    {\MakeUppercase{#1}}
+    [\vspace{-5pt}\noindent\textcolor{europass}{\rule{\railwidth}{1.2pt}}\textcolor{rulecolor}{\rule{\dimexpr\textwidth-\railwidth\relax}{0.5pt}}]
+
+\titlespacing*{\section}{0pt}{7.5pt}{4.5pt}
+
+% global list formatting with zero spacing
+\setlist[itemize]{
+    noitemsep,
+    topsep=1.5pt,
+    parsep=0pt,
+    partopsep=0pt,
+    leftmargin=12pt,
+    label=\textcolor{europass}{\textbullet}
+}
+
+% custom bullet
+\newcommand{\boldbullet}{\textbullet}
+
+% profile command
+\newcommand{\runprofile}[2][Profile]{%
+    \noindent
+    \begin{minipage}[t]{\railwidth}
+        \raggedleft
+        \vspace{0pt}%
+        {\plexsemibold\fontsize{9pt}{12pt}\selectfont\color{date}#1}
+    \end{minipage}%
+    \hspace{\railgap}%
+    \begin{minipage}[t]{\bodywidth}
+        \vspace{0pt}%
+        {\fontsize{9.4pt}{13pt}\selectfont #2}
+    \end{minipage}
+    \par\vspace{3pt}
+}
+
+% runsubsection command
+\newcommand{\runsubsection}[5]{%
+    \noindent
+    \begin{minipage}[t]{\railwidth}
+        \raggedleft
+        \vspace{0pt}%
+        {\plexsemibold\fontsize{8.8pt}{11.5pt}\selectfont\color{date}#4}%
+        \ifx\relax#3\relax\else
+            \\[1pt]{\plexlight\fontsize{8.3pt}{10.5pt}\selectfont\color{subheadings}#3}%
+        \fi
+    \end{minipage}%
+    \hspace{\railgap}%
+    \begin{minipage}[t]{\bodywidth}
+        \vspace{0pt}%
+        {\plexsemibold\fontsize{10.5pt}{12pt}\selectfont\color{headings}#1}%
+        \ifx\relax#2\relax\else
+            \\[1pt]{\plexsemibold\fontsize{9.2pt}{11pt}\selectfont\color{europass}#2}%
+        \fi
+        \ifx\relax#5\relax\else
+            \begin{itemize}
+                #5
+            \end{itemize}
+        \fi
+    \end{minipage}
+    \par\vspace{5pt}
+}
+
+% runeducation command
+\newcommand{\runeducation}[6]{%
+    \noindent
+    \begin{minipage}[t]{\railwidth}
+        \raggedleft
+        \vspace{0pt}%
+        {\plexsemibold\fontsize{8.8pt}{11.5pt}\selectfont\color{date}#4}%
+        \ifx\relax#3\relax\else
+            \\[1pt]{\plexlight\fontsize{8.3pt}{10.5pt}\selectfont\color{subheadings}#3}%
+        \fi
+        \ifx\relax#5\relax\else
+            \\[2.5pt]{\setlength{\fboxsep}{2pt}\plexsemibold\fontsize{7.5pt}{9.5pt}\selectfont\colorbox{europasslight}{\textcolor{europass}{\,#5\,}}}%
+        \fi
+    \end{minipage}%
+    \hspace{\railgap}%
+    \begin{minipage}[t]{\bodywidth}
+        \vspace{0pt}%
+        {\plexsemibold\fontsize{10.5pt}{12pt}\selectfont\color{headings}#1}%
+        \ifx\relax#2\relax\else
+            \\[1pt]{\plexsemibold\fontsize{9.2pt}{11pt}\selectfont\color{europass}#2}%
+        \fi
+        \ifx\relax#6\relax\else
+            \begin{itemize}
+                #6
+            \end{itemize}
+        \fi
+    \end{minipage}
+    \par\vspace{5pt}
+}
+
+% language skills and CEFR grid
+\newcommand{\mothertongue}[1]{%
+    \noindent
+    \begin{minipage}[t]{\railwidth}
+        \raggedleft
+        \vspace{0pt}%
+        {\plexsemibold\fontsize{9pt}{11.5pt}\selectfont\color{date}Mother tongue(s)}
+    \end{minipage}%
+    \hspace{\railgap}%
+    \begin{minipage}[t]{\bodywidth}
+        \vspace{0pt}%
+        {\plexsemibold\fontsize{9.8pt}{11.5pt}\selectfont\color{headings}#1}
+    \end{minipage}
+    \par\vspace{4.5pt}
+}
+
+\newlength{\cefrlangcol}
+\setlength{\cefrlangcol}{2.5cm}
+\newlength{\cefrcol}
+
+\newenvironment{cefrtable}{%
+    \noindent
+    \begin{minipage}[t]{\railwidth}
+        \raggedleft
+        \vspace{2pt}%
+        {\plexsemibold\fontsize{9pt}{11.5pt}\selectfont\color{date}Other language(s)}
+    \end{minipage}%
+    \hspace{\railgap}%
+    \begin{minipage}[t]{\bodywidth}
+        \vspace{0pt}%
+        \renewcommand{\arraystretch}{1.22}%
+        \setlength{\tabcolsep}{3pt}%
+        \setlength{\cefrcol}{\dimexpr(\bodywidth-\cefrlangcol-10\tabcolsep)/5\relax}%
+        \arrayrulecolor{rulecolor}%
+        \begin{tabular}{@{} >{\raggedright\arraybackslash}p{\cefrlangcol} *{5}{>{\centering\arraybackslash}p{\cefrcol}} @{}}
+            \rowcolor{europasslight}
+            & \multicolumn{2}{c}{{\plexsemibold\fontsize{7.8pt}{10pt}\selectfont\color{europass}\strut UNDERSTANDING}}
+            & \multicolumn{2}{c}{{\plexsemibold\fontsize{7.8pt}{10pt}\selectfont\color{europass}\strut SPEAKING}}
+            & \multicolumn{1}{c}{{\plexsemibold\fontsize{7.8pt}{10pt}\selectfont\color{europass}\strut WRITING}} \\
+            \rowcolor{europasslight}
+            & \multicolumn{1}{c}{{\plexregular\fontsize{7.6pt}{9pt}\selectfont\color{subheadings}Listening}}
+            & \multicolumn{1}{c}{{\plexregular\fontsize{7.6pt}{9pt}\selectfont\color{subheadings}Reading}}
+            & \multicolumn{1}{c}{{\plexregular\fontsize{7.6pt}{9pt}\selectfont\color{subheadings}\shortstack{Spoken\\interaction}}}
+            & \multicolumn{1}{c}{{\plexregular\fontsize{7.6pt}{9pt}\selectfont\color{subheadings}\shortstack{Spoken\\production}}}
+            & \multicolumn{1}{c}{{\plexregular\fontsize{7.6pt}{9pt}\selectfont\color{subheadings}Writing}} \\
+            \hline
+}{%
+            \hline
+        \end{tabular}
+        \par\vspace{2.5pt}
+        {\plexlight\fontsize{7.5pt}{9.5pt}\selectfont\color{date}%
+        Levels: \textbf{A1/A2} Basic user \textperiodcentered\ \textbf{B1/B2} Independent user \textperiodcentered\ \textbf{C1/C2} Proficient user \textemdash\ \textit{CEFR}}
+    \end{minipage}
+    \par\vspace{4.5pt}
+}
+
+\newcommand{\cefrlang}[6]{%
+    {\plexsemibold\fontsize{9.2pt}{11pt}\selectfont\color{headings}#1} &
+    {\plexsemibold\fontsize{9pt}{11pt}\selectfont\color{europass}#2} &
+    {\plexsemibold\fontsize{9pt}{11pt}\selectfont\color{europass}#3} &
+    {\plexsemibold\fontsize{9pt}{11pt}\selectfont\color{europass}#4} &
+    {\plexsemibold\fontsize{9pt}{11pt}\selectfont\color{europass}#5} &
+    {\plexsemibold\fontsize{9pt}{11pt}\selectfont\color{europass}#6} \\
+}
+
+% category section environment
+\newenvironment{runcategory}{}{%
+    \par\vspace{1pt}%
+}
+
+% itemcategory command
+\newcommand{\itemcategory}[2]{%
+    \noindent
+    \begin{minipage}[t]{\railwidth}
+        \raggedleft
+        \vspace{0pt}%
+        {\plexsemibold\fontsize{8.8pt}{11.5pt}\selectfont\color{headings}#1}
+    \end{minipage}%
+    \hspace{\railgap}%
+    \begin{minipage}[t]{\bodywidth}
+        \RaggedRight
+        \vspace{0pt}%
+        \fontsize{9.3pt}{12.5pt}\selectfont #2%
+    \end{minipage}
+    \par\vspace{3.2pt}
+}
+
+% bibliography environment
+\patchcmd{\thebibliography}{\chapter*{\refname}}{}{}{}
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+\patchcmd{\thebibliography}{\leftmargin\labelwidth}{\leftmargin\labelwidth\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}{}{}
+\renewcommand\refname{}
+
+\newenvironment{publications}[1][Peer-Reviewed]{%
+    \noindent
+    \begin{minipage}[t]{\railwidth}
+        \raggedleft
+        \vspace{0pt}%
+        {\plexsemibold\fontsize{8.8pt}{11.5pt}\selectfont\color{date}#1}
+    \end{minipage}%
+    \hspace{\railgap}%
+    \begin{minipage}[t]{\bodywidth}
+        \vspace{0pt}%
+        \fontsize{9.1pt}{12pt}\selectfont
+}{%
+    \end{minipage}
+    \par\vspace{4.5pt}
+}
